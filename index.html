@@ -21,15 +21,26 @@
 </style>
 </head>
 <body class="bg-gray-50 min-h-screen">
-<header class="bg-white shadow-sm sticky top-0 z-50"><div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between"><div class="flex items-center gap-2"><div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-xl flex items-center justify-center"><span class="text-white font-bold text-lg">A</span></div><h1 class="text-xl font-bold">AUA STUDIO</h1></div><div class="text-sm text-gray-500 hidden sm:block">5 көмекші • TikTok видео</div></div></header>
+<header class="sticky top-0 z-50">
+<div style="background:#111;border-radius:0 0 22px 22px;overflow:hidden">
+<div style="height:18px;background:repeating-linear-gradient(-45deg,#FFD400 0 22px,#111 22px 44px)"></div>
+<div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div style="width:52px;height:52px;background:#fff;color:#111;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:26px">A▶</div>
+<div><h1 style="font-size:28px;font-weight:900;color:#fff;line-height:1;margin:0">AUA STUDIO</h1><div style="font-size:12px;color:#bbb">Идеядан дайын бейнеге дейін • Қазақша</div></div>
+</div>
+<div class="text-sm text-gray-400 hidden sm:block">5 көмекші • TikTok видео</div>
+</div>
+</div>
+</header>
 <div class="max-w-6xl mx-auto px-4 pt-4">
 <div class="bg-white rounded-2xl shadow-sm p-4">
 <div class="flex gap-3 overflow-x-auto pb-1" id="teamRow">
-<button onclick="talkTo(0)" class="assistant active flex flex-col items-center min-w-[86px] bg-yellow-50 rounded-xl p-2"><img src="aisultan.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-yellow-400"><b class="text-sm mt-1">Айсұлтан</b><span class="text-[11px] text-gray-500">💡 Идеяшы</span></button>
-<button onclick="talkTo(1)" class="assistant flex flex-col items-center min-w-[86px] bg-pink-50 rounded-xl p-2"><img src="xiaoxiao.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-pink-400"><b class="text-sm mt-1">笑笑</b><span class="text-[11px] text-gray-500">🎬 Продюсер</span></button>
-<button onclick="talkTo(2)" class="assistant flex flex-col items-center min-w-[86px] bg-blue-50 rounded-xl p-2"><img src="erzhan.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-blue-400"><b class="text-sm mt-1">Ержан</b><span class="text-[11px] text-gray-500">🎤 Жүргізуші</span></button>
-<button onclick="talkTo(3)" class="assistant flex flex-col items-center min-w-[86px] bg-purple-50 rounded-xl p-2"><img src="moldir.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-purple-400"><b class="text-sm mt-1">Мөлдір</b><span class="text-[11px] text-gray-500">📝 Сценарист</span></button>
-<button onclick="talkTo(4)" class="assistant flex flex-col items-center min-w-[86px] bg-cyan-50 rounded-xl p-2"><img src="medina.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-cyan-400"><b class="text-sm mt-1">Медина</b><span class="text-[11px] text-gray-500">📱 Жариялаушы</span></button>
+<button onclick="showFull(0)" class="assistant active flex flex-col items-center min-w-[86px] bg-yellow-50 rounded-xl p-2"><img src="aisultan.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-yellow-400"><b class="text-sm mt-1">Айсұлтан</b><span class="text-[11px] text-gray-500">💡 Идеяшы</span></button>
+<button onclick="showFull(1)" class="assistant flex flex-col items-center min-w-[86px] bg-purple-50 rounded-xl p-2"><img src="moldir.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-purple-400"><b class="text-sm mt-1">Мөлдір</b><span class="text-[11px] text-gray-500">📝 Сценарист</span></button>
+<button onclick="showFull(2)" class="assistant flex flex-col items-center min-w-[86px] bg-blue-50 rounded-xl p-2"><img src="erzhan.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-blue-400"><b class="text-sm mt-1">Ержан</b><span class="text-[11px] text-gray-500">🎤 Жүргізуші</span></button>
+<button onclick="showFull(3)" class="assistant flex flex-col items-center min-w-[86px] bg-pink-50 rounded-xl p-2"><img src="xiaoxiao.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-pink-400"><b class="text-sm mt-1">笑笑</b><span class="text-[11px] text-gray-500">🎬 Продюсер</span></button>
+<button onclick="showFull(4)" class="assistant flex flex-col items-center min-w-[86px] bg-cyan-50 rounded-xl p-2"><img src="medina.jpg" class="w-16 h-16 rounded-full object-cover border-[3px] border-cyan-400"><b class="text-sm mt-1">Медина</b><span class="text-[11px] text-gray-500">📱 Жариялаушы</span></button>
 </div>
 <div id="assistantBubble" class="bub bg-yellow-50 border border-yellow-200 rounded-xl p-3 mt-3 text-sm"><b>💡 Айсұлтан:</b> Сәлем! Мен Айсұлтан! Тақырып айт - мен саған 5 бомба идея табамын! 👍</div>
 </div>
@@ -37,14 +48,14 @@
 <nav class="bg-white border-b sticky top-[68px] z-40 mt-4"><div class="max-w-6xl mx-auto px-4"><div class="flex space-x-4 overflow-x-auto">
 <button onclick="switchTab('ideas')" id="tab-ideas" class="py-4 px-1 text-sm font-medium whitespace-nowrap tab-active">💡 Айсұлтан - Идея</button>
 <button onclick="switchTab('script')" id="tab-script" class="py-4 px-1 text-sm font-medium whitespace-nowrap">📝 Мөлдір - Сценарий</button>
-<button onclick="switchTab('create')" id="tab-create" class="py-4 px-1 text-sm font-medium whitespace-nowrap">🎬 笑笑 + Ержан - Бейне</button>
+<button onclick="switchTab('create')" id="tab-create" class="py-4 px-1 text-sm font-medium whitespace-nowrap">🎬 Ержан + 笑笑 - Бейне</button>
 <button onclick="switchTab('check')" id="tab-check" class="py-4 px-1 text-sm font-medium whitespace-nowrap">✅ Тексеру</button>
 <button onclick="switchTab('stats')" id="tab-stats" class="py-4 px-1 text-sm font-medium whitespace-nowrap">📊 Медина - Нәтиже</button>
 </div></div></nav>
 <main class="max-w-6xl mx-auto px-4 py-6 pb-20">
 <div id="content-ideas" class="tab-content"><div class="max-w-3xl mx-auto"><h2 class="text-2xl font-bold mb-2">💡 Айсұлтан - Бейне идеялары</h2><p class="text-gray-600 mb-6">Тақырып енгізіңіз, Айсұлтан 5 идея береді.</p><div class="bg-white rounded-2xl shadow-sm p-6 mb-8"><label class="block text-sm font-medium mb-2">Тақырып</label><div class="flex gap-3"><input id="idea-topic" placeholder="Мысалы: Қазақша тамақ" class="flex-1 px-4 py-3 border rounded-xl outline-none"><button onclick="generateIdeas()" id="ideaBtn" class="px-6 py-3 bg-purple-600 text-white rounded-xl font-medium">Идеяларды алу</button></div></div><div id="ideas-result" class="space-y-4"></div></div></div>
 <div id="content-script" class="tab-content hidden"><div class="max-w-4xl mx-auto"><h2 class="text-2xl font-bold mb-2">📝 Мөлдір - Сценарий</h2><p class="text-gray-600 mb-6">Идеяңызды енгізіңіз, Мөлдір 20 секундтық сценарий жазады.</p><div class="bg-white rounded-2xl shadow-sm p-6 mb-8"><label class="block text-sm font-medium mb-2">Идея</label><textarea id="script-idea" rows="3" placeholder="Мысалы: Асқабақ салаты" class="w-full px-4 py-3 border rounded-xl outline-none resize-none"></textarea><button onclick="generateScript()" id="scriptBtn" class="mt-4 px-6 py-3 bg-purple-600 text-white rounded-xl font-medium">Сценарий жазу</button></div><div id="script-result" class="space-y-4"></div></div></div>
-<div id="content-create" class="tab-content hidden"><div class="max-w-5xl mx-auto"><h2 class="text-2xl font-bold mb-2">🎬 笑笑 + Ержан - Бейне жасау</h2><p class="text-gray-600 mb-4">720x1280 • 9:16 • MP4 • 0.5x кең бұрыш - дене түгел сияды! • Ақ қорап + қара текст • Ержан жүргізеді, 笑笑 басқарады!</p>
+<div id="content-create" class="tab-content hidden"><div class="max-w-5xl mx-auto"><h2 class="text-2xl font-bold mb-2">🎬 Ержан + 笑笑 - Бейне жасау</h2><p class="text-gray-600 mb-4">720x1280 • 9:16 • MP4 • 0.5x кең бұрыш - дене түгел сияды! • Ақ қорап + қара текст • Ержан жүргізеді, 笑笑 басқарады!</p>
 <div class="flex gap-2 mb-4"><button id="modeText" onclick="setMode('text')" class="flex-1 py-3 rounded-xl bg-purple-600 text-white font-medium">📝 Мәтінді видео</button><button id="modeCam" onclick="setMode('cam')" class="flex-1 py-3 rounded-xl bg-gray-200 font-medium">📸 Камера - Ержан</button></div>
 <div class="bg-white rounded-2xl shadow-sm p-6">
 <label class="block text-sm font-medium mb-2">Суфлер мәтіні - қате таңдасаң сайт қызыл қылып ескертеді!</label><textarea id="lines" rows="6" maxlength="3000" placeholder="Әңгімеңді түгел жаз..." class="w-full px-4 py-3 border rounded-xl outline-none resize-none"></textarea>
@@ -71,6 +82,18 @@
 <div id="content-check" class="tab-content hidden"><div class="max-w-4xl mx-auto"><h2 class="text-2xl font-bold mb-6">✅ Тексеру және сақтау</h2><div class="grid md:grid-cols-2 gap-6"><div class="bg-white rounded-2xl shadow-sm p-6"><h3 class="font-semibold mb-4">Бейне</h3><video id="preview" controls playsinline class="w-full max-w-[300px] aspect-[9/16] bg-black rounded-xl mx-auto"></video><label class="block text-sm font-medium mt-4 mb-2">Сипаттама және хэштегтер</label><textarea id="caption" placeholder="Бейнеңіздің сипаттамасы #қазақша" class="w-full px-4 py-3 border rounded-xl resize-none"></textarea><div class="flex gap-2 mt-4"><button onclick="checkText()" class="flex-1 py-3 bg-gray-200 rounded-xl font-medium">Мәтінді тексеру</button><button onclick="approveVideo()" id="approveBtn" disabled class="flex-1 py-3 bg-purple-600 text-white rounded-xl font-medium">Мақұлдаймын</button></div><div id="review" class="bg-gray-50 rounded-xl p-3 mt-4 text-sm whitespace-pre-wrap">Тексеру нәтижесі осында шығады.</div></div><div class="bg-white rounded-2xl shadow-sm p-6"><h3 class="font-semibold mb-4">✅ Тексеру тізімі</h3><div class="space-y-3 text-sm"><label class="flex gap-3"><input type="checkbox" class="w-5 h-5"> Ілмек қызықты ма?</label><label class="flex gap-3"><input type="checkbox" class="w-5 h-5"> Мәселе анық па?</label><label class="flex gap-3"><input type="checkbox" class="w-5 h-5"> Негізгі ой түсінікті ме?</label><label class="flex gap-3"><input type="checkbox" class="w-5 h-5"> Шақыру нақты ма?</label><label class="flex gap-3"><input type="checkbox" class="w-5 h-5"> Субтитрлер дұрыс па?</label><label class="flex gap-3"><input type="checkbox" class="w-5 h-5"> Хэштегтер тиімді ме?</label></div><div id="downloads" hidden class="space-y-3 mt-6"><button onclick="saveVideo()" class="w-full py-3 bg-purple-600 text-white rounded-xl font-medium">📥 Бейне сақтау</button><button onclick="copyCaption()" class="w-full py-3 border border-purple-600 text-purple-600 rounded-xl font-medium">📋 Сипаттаманы көшіру</button><a href="https://www.tiktok.com/upload" target="_blank" class="block text-center py-3 bg-black text-white rounded-xl font-medium">TikTok-қа өту ↗</a></div><div class="bg-yellow-50 border border-dashed border-yellow-400 rounded-xl p-4 mt-4 text-sm"><b>📝 TikTok-қа қалай салу керек?</b><br><br><b>MP4 болса:</b> Жүктеу → TikTok-та «+ Жүктеу» → Жарияла ✅<br><br><b>WEBM болса:</b> CapCut → Экспорт 720x1280 MP4 → TikTok-қа сал ✅</div></div></div></div></div>
 <div id="content-stats" class="tab-content hidden"><div class="max-w-4xl mx-auto"><h2 class="text-2xl font-bold mb-6">📊 Медина - Нәтиже және талдау</h2><div class="bg-white rounded-2xl shadow-sm p-6"><label class="block text-sm font-medium mb-2">TikTok видео сілтемесі</label><input id="videoName" type="url" placeholder="https://www.tiktok.com/@.../video/..." class="w-full px-4 py-3 border rounded-xl"><div class="grid grid-cols-2 gap-3 mt-4"><div><label class="text-sm font-medium">Қаралым</label><input id="views" type="number" value="0" class="w-full px-4 py-3 border rounded-xl mt-1"></div><div><label class="text-sm font-medium">Лайк</label><input id="likes" type="number" value="0" class="w-full px-4 py-3 border rounded-xl mt-1"></div><div><label class="text-sm font-medium">Пікір</label><input id="comments" type="number" value="0" class="w-full px-4 py-3 border rounded-xl mt-1"></div><div><label class="text-sm font-medium">Бөлісу</label><input id="shares" type="number" value="0" class="w-full px-4 py-3 border rounded-xl mt-1"></div></div><button onclick="saveStats()" class="w-full mt-4 py-3 bg-purple-600 text-white rounded-xl font-medium">Сақтау және AI талдау</button><div id="report" class="bg-gray-50 rounded-xl p-3 mt-4 text-sm whitespace-pre-wrap">Есеп осында шығады.</div><div id="history" class="bg-gray-50 rounded-xl p-3 mt-2 text-sm">Әзірге нәтиже жоқ.</div></div></div></div>
 </main>
+<div id="fullView" onclick="closeFull()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;padding:16px">
+<div onclick="event.stopPropagation()" style="background:#fff;border-radius:24px;max-width:400px;width:100%;overflow:hidden;text-align:center;animation:pop .3s">
+<img id="fullImg" src="" style="width:100%;aspect-ratio:3/4;object-fit:cover;display:block">
+<div style="padding:16px">
+<div id="fullName" style="font-size:26px;font-weight:900"></div>
+<div id="fullRole" style="color:#8B5CF6;font-weight:700;margin:4px 0"></div>
+<div id="fullMsg" style="background:#F6F7FB;border-radius:14px;padding:12px;font-size:15px;margin:10px 0"></div>
+<button id="fullBtn" onclick="goToTask()" style="width:100%;padding:14px;background:#111;color:#fff;border:none;border-radius:14px;font-weight:700;font-size:16px">Жұмысты бастау ▶</button>
+<button onclick="closeFull()" style="width:100%;padding:12px;background:#EEF0F7;border:none;border-radius:14px;font-weight:700;margin-top:8px">Жабу ✕</button>
+</div>
+</div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 let VID_W=720,VID_H=1280,VID_BITRATE=2500000;
@@ -78,13 +101,24 @@ let WORKER_URL='https://aua-tiktok-ai.fokuskadam.workers.dev/';
 async function askAI(prompt){let res=await fetch(WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:prompt})});let txt=await res.text();let data;try{data=JSON.parse(txt)}catch(e){throw new Error('Google көп адам, 1 минут күтіп қайта басыңыз!')}if(data.candidates&&data.candidates[0])return data.candidates[0].content.parts[0].text;if(data.error)throw new Error(data.error);return txt;}
 const team=[
 {name:'Айсұлтан',emoji:'💡',role:'Идеяшы',msg:'Сәлем! Мен Айсұлтан! Тақырып айт - мен саған 5 бомба идея табамын! 👍',color:'bg-yellow-50 border-yellow-200'},
-{name:'笑笑',emoji:'🎬',role:'Продюсер',msg:'Мен 笑笑! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын! ✨',color:'bg-pink-50 border-pink-200'},
-{name:'Ержан',emoji:'🎤',role:'Жүргізуші',msg:'Мен Ержан! Камера қос, мен сөйлеймін! Менің дауысым - тренд! 🎵',color:'bg-blue-50 border-blue-200'},
 {name:'Мөлдір',emoji:'📝',role:'Сценарист',msg:'Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын! ✍️',color:'bg-purple-50 border-purple-200'},
+{name:'Ержан',emoji:'🎤',role:'Жүргізуші',msg:'Мен Ержан! Камера қос, мен сөйлеймін! Менің дауысым - тренд! 🎵',color:'bg-blue-50 border-blue-200'},
+{name:'笑笑',emoji:'🎬',role:'Продюсер',msg:'Мен 笑笑! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын! ✨',color:'bg-pink-50 border-pink-200'},
 {name:'Медина',emoji:'📱',role:'Жариялаушы',msg:'Мен Медина! Видеоңды TikTok-қа, Instagram-ға саламын! Лайктар жауады! 💖',color:'bg-cyan-50 border-cyan-200'}
 ];
+let currentFull=0;
+const fullData=[
+{img:'aisultan.jpg',name:'Айсұлтан',role:'💡 Идеяшы',msg:'Сәлем! Мен Айсұлтан! Тақырып айт - мен саған 5 бомба идея табамын! 👍',tab:'ideas',btn:'Идея табу ▶'},
+{img:'moldir.jpg',name:'Мөлдір',role:'📝 Сценарист',msg:'Мен Мөлдір! Айсұлтанның идеясын алып, әдемі сценарий жазамын! ✍️',tab:'script',btn:'Сценарий жазу ▶'},
+{img:'erzhan.jpg',name:'Ержан',role:'🎤 Жүргізуші',msg:'Мен Ержан! Камера қос, мен сөйлеймін! Менің дауысым - тренд! 🎵',tab:'create',btn:'Камераны қосу 📸'},
+{img:'xiaoxiao.jpg',name:'笑笑',role:'🎬 Продюсер',msg:'Мен 笑笑! Бәрін мен басқарамын! Видеоңды керемет қылып шығарамын! ✨',tab:'create',btn:'Видео жасау 🎬'},
+{img:'medina.jpg',name:'Медина',role:'📱 Жариялаушы',msg:'Мен Медина! Видеоңды TikTok-қа, Instagram-ға саламын! Лайктар жауады! 💖',tab:'stats',btn:'Нәтижені көру 📊'},
+];
+function showFull(i){currentFull=i;let d=fullData[i];$('fullImg').src=d.img;$('fullName').textContent=d.name;$('fullRole').textContent=d.role;$('fullMsg').textContent=d.msg;$('fullBtn').textContent=d.btn;$('fullView').style.display='flex';talkTo(i);}
+function closeFull(){$('fullView').style.display='none';}
+function goToTask(){closeFull();switchTab(fullData[currentFull].tab);}
 function talkTo(i){document.querySelectorAll('.assistant').forEach((el,j)=>el.classList.toggle('active',i===j));let t=team[i];let b=$('assistantBubble');b.className='bub rounded-xl p-3 mt-3 text-sm border '+t.color;b.innerHTML='<b>'+t.emoji+' '+t.name+' ('+t.role+'):</b> '+t.msg;}
-function switchTab(name){document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));$('content-'+name).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('tab-active'));$('tab-'+name).classList.add('tab-active');let map={ideas:0,script:3,create:1,check:1,stats:4};talkTo(map[name]||0);}
+function switchTab(name){document.querySelectorAll('.tab-content').forEach(el=>el.classList.add('hidden'));$('content-'+name).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('tab-active'));$('tab-'+name).classList.add('tab-active');let map={ideas:0,script:1,create:3,check:3,stats:4};talkTo(map[name]||0);}
 function setMode(m){if(m==='text'){$('modeText').className='flex-1 py-3 rounded-xl bg-purple-600 text-white font-medium';$('modeCam').className='flex-1 py-3 rounded-xl bg-gray-200 font-medium';$('textModeBox').hidden=false;$('camModeBox').hidden=true;}else{$('modeCam').className='flex-1 py-3 rounded-xl bg-purple-600 text-white font-medium';$('modeText').className='flex-1 py-3 rounded-xl bg-gray-200 font-medium';$('textModeBox').hidden=true;$('camModeBox').hidden=false;talkTo(2);}}
 function splitTeleprompter(raw){let paras=(raw||'').split('\n').map(s=>s.trim()).filter(Boolean);let chunks=[];paras.forEach(p=>{let w=p.split(/\s+/).filter(Boolean);for(let i=0;i<w.length;i+=10)chunks.push(w.slice(i,i+10).join(' '))});return chunks;}
 function calcAutoSec(){let w=($('lines').value||'').split(/\s+/).filter(Boolean).length;if(!w)return 30;return Math.min(180,Math.max(10,Math.ceil(w/2.2)+4));}
