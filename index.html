@@ -1,85 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="kk">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AUA STUDIO</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#EEF0F7;color:#111;font:15px/1.5 system-ui,sans-serif}
-header{background:#111;color:#fff;border-radius:0 0 28px 28px;overflow:hidden;margin-bottom:18px}
-.stripe{height:22px;background:repeating-linear-gradient(-45deg,#FFD400 0 28px,#111 28px 56px)}
-.head-in{padding:32px 24px 24px}
-.logo{font-size:28px;font-weight:700;letter-spacing:2px}
-nav{margin-top:16px}
-nav a{color:#fff;text-decoration:none;margin-right:20px;font-size:14px}
-nav a:hover{color:#FFD400}
-.container{max-width:1200px;margin:0 auto;padding:0 24px}
-.hero{text-align:center;padding:60px 0}
-.hero h1{font-size:48px;margin-bottom:16px}
-.hero p{font-size:18px;color:#666;max-width:600px;margin:0 auto 32px}
-.btn{display:inline-block;padding:12px 32px;background:#111;color:#fff;text-decoration:none;border-radius:8px;font-weight:600}
-.btn:hover{background:#333}
-.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin:60px 0}
-.work-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.05)}
-.work-card img{width:100%;height:200px;object-fit:cover}
-.work-card .content{padding:20px}
-.work-card h3{margin:0 0 8px}
-.work-card p{color:#666;margin:0}
-footer{background:#111;color:#fff;padding:32px 24px;border-radius:28px 28px 0 0;margin-top:60px}
-.footer-stripe{height:22px;background:repeating-linear-gradient(-45deg,#FFD400 0 28px,#111 28px 56px);margin-bottom:24px}
-footer p{margin:0;text-align:center;color:#888}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUA STUDIO - TikTok видео жасау платформасы</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .tab-active { border-bottom: 2px solid #8B5CF6; color: #8B5CF6; }
+        .idea-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); }
+        .copy-btn:active { transform: scale(0.95); }
+    </style>
 </head>
-<body>
-<header>
-  <div class="stripe"></div>
-  <div class="head-in">
-    <div class="logo">AUA STUDIO</div>
-    <nav>
-      <a href="#">Басты бет</a>
-      <a href="#">Жұмыстар</a>
-      <a href="#">Біз туралы</a>
-      <a href="#">Байланыс</a>
+<body class="bg-gray-50 min-h-screen">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-pink-500 rounded-xl flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">A</span>
+                </div>
+                <h1 class="text-xl font-bold text-gray-900">AUA STUDIO</h1>
+            </div>
+            <div class="text-sm text-gray-500">TikTok видео жасау платформасы</div>
+        </div>
+    </header>
+
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex space-x-8">
+                <button onclick="switchTab('ideas')" id="tab-ideas" class="py-4 px-1 text-sm font-medium text-gray-600 hover:text-purple-600 transition-colors tab-active">💡 Бейне идеялары</button>
+                <button onclick="switchTab('script')" id="tab-script" class="py-4 px-1 text-sm font-medium text-gray-600 hover:text-purple-600 transition-colors">📝 Сценарий</button>
+                <button onclick="switchTab('create')" id="tab-create" class="py-4 px-1 text-sm font-medium text-gray-600 hover:text-purple-600 transition-colors">🎬 Бейне жасау</button>
+                <button onclick="switchTab('check')" id="tab-check" class="py-4 px-1 text-sm font-medium text-gray-600 hover:text-purple-600 transition-colors">✅ Тексеру және сақтау</button>
+            </div>
+        </div>
     </nav>
-  </div>
-</header>
 
-<div class="container">
-  <section class="hero">
-    <h1>Креативті дизайн студиясы</h1>
-    <p>Біз брендтерге арналған ерекше визуалды шешімдер жасаймыз. Идеядан соңғы нәтижеге дейін бірге жүреміз.</p>
-    <a href="#" class="btn">Жобаны бастау</a>
-  </section>
+    
+        <!-- Ideas Tab -->
+        <div id="content-ideas" class="tab-content">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Бейне идеялары</h2>
+                <p class="text-gray-600 mb-6">Тақырып енгізіңіз, Gemini сізге 5 түрлі идея береді.</p>
+                
+                <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+                    <label class="block text-sm font-medium text-yellow-800 mb-2">🔑 Gemini API кілті</label>
+                    <input type="password" id="gemini-api-key" placeholder="AIza..." 
+                           class="w-full px-4 py-2 border border-yellow-300 rounded-lg focus:ring-2 focus:ring-yellow-500 outline-none text-sm">
+                    <p class="text-xs text-yellow-700 mt-2">Кілтті <a href="https://aistudio.google.com/app/apikey" target="_blank" class="underline">Google AI Studio</a> арқылы алыңыз.</p>
+                </div>
 
-  <section class="works">
-    <div class="work-card">
-      <img src="https://picsum.photos/600/400?random=1" alt="Бренд дизайн">
-      <div class="content">
-        <h3>Бренд идентикасы</h3>
-        <p>Логотип, түстер палитрасы, типография және бренд кітабы.</p>
-      </div>
-    </div>
-    <div class="work-card">
-      <img src="https://picsum.photos/600/400?random=2" alt="Веб дизайн">
-      <div class="content">
-        <h3>Веб-сайт дизайн</h3>
-        <p>Адаптивті, заманауи және қолдануға оңай интерфейстер.</p>
-      </div>
-    </div>
-    <div class="work-card">
-      <img src="https://picsum.photos/600/400?random=3" alt="График дизайн">
-      <div class="content">
-        <h3>График дизайн</h3>
-        <p>Постерлер, баннерлер, әлеуметтік желілер үшін контент.</p>
-      </div>
-    </div>
-  </section>
-</div>
+                <div class="bg-white rounded-2xl shadow-sm p-6 mb-8">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Тақырып</label>
+                    <div class="flex gap-3">
+                        <input type="text" id="idea-topic" placeholder="Мысалы: Қазақша тамақ рецепті" 
+                               class="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none">
+                        <button onclick="generateIdeas()" class="px-6 py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors font-medium">Идеяларды алу</button>
+                    </div>
+                </div>
 
-<footer>
-  <div class="footer-stripe"></div>
-  <p>&copy; 2025 AUA STUDIO. Барлық құқықтар қорғалған.</p>
-</footer>
-</body>
-</html>
+                <div id="ideas-result" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- Script Tab -->
+        <div id="content-script" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Сценарий жасау</h2>
+                <p class="text-gray-600 mb-6">Идеяңызды енгізіңіз, Gemini сізге 20 секундтық TikTok сценарийін құрайды.</p>
+
+                <div class="bg-white rounded-2xl shadow-sm p-6 mb-8">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Идея</label>
+                    <textarea id="script-idea" rows="3" placeholder="Мысалы: Асқабақ салатын жасау жолы" 
+                              class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 outline-none resize-none"></textarea>
+                    <button onclick="generateScript()" class="mt-4 px-6 py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors font-medium">Сценарий жазу</button>
+                </div>
+
+                <div id="script-result" class="space-y-4"></div>
+            </div>
+        </div>
+
+        <!-- Create Tab -->
+        <div id="content-create" class="tab-content hidden">
+            <div class="max-w-5xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Бейне жасау</h2>
+                <p class="text-gray-600 mb-8">Сценарий бойынша бейнеңізді қадамдық түрде жасаңыз.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="bg-white rounded-2xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Сценарий уақыт сызығы</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4 p-4 bg-purple-50 rounded-xl border border-purple-100">
+                                <div class="w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold shrink-0">0-3</div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Ілмек (Hook)</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Бейненің басында көрерменді тоқтату үшін қызықты факті немесе сұрақ қойыңыз.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <div class="w-12 h-12 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold shrink-0">3-8</div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Мәселе</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Көрерменнің кездесетін проблеманы немесе жағдайды көрсетіңіз.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <div class="w-12 h-12 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold shrink-0">8-15</div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Негізгі ой</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Шешімді немесе негізгі хабарды жеткізіңіз.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl border border-gray-100">
+                                <div class="w-12 h-12 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold shrink-0">15-20</div>
+                                <div class="flex-1">
+                                    <h4 class="font-semibold text-gray-900">Шақыру</h4>
+                                    <p class="text-sm text-gray-600 mt-1">Көрерменге не істеу керектігін айтыңыз.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Бейне алдын ала қарау</h3>
+                        <div class="aspect-[9/16] bg-gray-900 rounded-xl flex items-center justify-center mb-4">
+                            <div class="text-center text-gray-400">
+                                <svg class="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                                <p>Бейне файлын жүктеңіз</p>
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            <button class="w-full py-3 border border-purple-600 text-purple-600 rounded-xl hover:bg-purple-50 transition-colors font-medium">📤 Файл жүктеу</button>
+                            <button class="w-full py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors font-medium">✏️ Текст қосу</button>
+                            <button class="w-full py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors font-medium">🎵 Аудио қосу</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Check & Save Tab -->
+        <div id="content-check" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6">Тексеру және сақтау</h2>
+                <p class="text-gray-600 mb-8">Бейнеңізді жарияламас бұрын соңғы тексеруден өткізіңіз.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">✅ Тексеру тізімі</h3>
+                        <div class="space-y-4">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500">
+                                <span class="text-gray-700">Ілмек бөлімі қызықты ма? (0-3 сек)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500">
+                                <span class="text-gray-700">Мәселе анық жеткізіле ме? (3-8 сек)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500">
+                                <span class="text-gray-700">Негізгі ой түсінікті ме? (8-15 сек)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500">
+                                <span class="text-gray-700">Шақыру нақты ма? (15-20 сек)</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500">
+                                <span class="text-gray-700">Субтитрлер дұрыс жазылған ба?</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" class="w-5 h-5 text-purple-600 rounded focus:ring-purple-500">
+                                <span class="text-gray-700">Хэштегтер тиімді ме?</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">💾 Сақтау және экспорт</h3>
+                        <div class="space-y-4">
+                            <button class="w-full py-3 bg-purple-600 text-white rounded-xl hover:bg-purple-700 transition-colors font-medium">📥 Бейне сақтау</button>
+                            <button class="w-full py-3 border border-purple-600 text-purple-600 rounded-xl hover:bg-purple-50 transition-colors font-medium">📋 Сценарийді көшіру</button>
+                            <button class="w-full py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors font-medium">📤 TikTok-қа жариялау</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+
+    <script>
+        // --- Gemini API шақыру ---
+        const GEMINI_MODEL = 'gemini-2.0-flash';
+
+        async function callGemini(prompt) {
+            const apiKey = document.getElementById('gemini-api-key').value.trim();
+            if (!apiKey) {
+                alert('Gemini API кілтін енгізіңіз');
+                return null;
+            }
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI
